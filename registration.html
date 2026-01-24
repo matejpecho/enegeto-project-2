@@ -6,7 +6,6 @@
     <title>Registrace</title>
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="assets/fontawesome/css/all.min.css" />
-    <script src="js/script.js" defer></script>
     <script src="js/registration.js" defer></script>
   </head>
   <body>
@@ -17,9 +16,6 @@
       <a href="registration.html" class="button">Registrace</a>
     </header>
     <section class="registration section">
-      <div class="icon-up">
-        <i class="fa-regular fa-circle-up"></i>
-      </div>
       <form id="registrationForm" action="">
         <input type="text" id="first_name" required placeholder="Křestní jméno" />
         <input type="text" id="last_name" required placeholder="Příjmení" />
@@ -36,6 +32,7 @@
       const confirmPasswordInput = document.getElementById("confirm_password");
       const emailInput = document.getElementById("email");
 
+      // Real-time validation on input events for password and email fields
       passwordInput.oninput = () => validatePassword(passwordInput, confirmPasswordInput);
       confirmPasswordInput.oninput = () => validatePassword(passwordInput, confirmPasswordInput);
       emailInput.oninput = () => validateEmail(emailInput);
@@ -43,7 +40,7 @@
       const form = document.getElementById("registrationForm");
 
       form.addEventListener("submit", function (event) {
-        event.preventDefault(); // Prevent form submission
+        event.preventDefault(); // Prevent submitting the form
 
         alert("Formulář byl úspěšně odeslán!");
       });
