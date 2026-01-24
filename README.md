@@ -51,9 +51,3 @@ Projekt simuluje základní funkcionality streamovací platformy – vyhledává
   - event listeners
   - optional chaining
 - **TVmaze API** – veřejné API pro data o filmech a seriálech
-
----
-
-## 📁 Struktura projektu (zjednodušená)
-
-/ ├── index.html ├── assets/ │ ├── fontawesome/_ │ ├── img/_ ├── css/ │ └── style.css ├── js/ │ └── script.js │ └── registration.js └── README.md
