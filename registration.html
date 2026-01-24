@@ -42,7 +42,14 @@
       form.addEventListener("submit", function (event) {
         event.preventDefault(); // Prevent submitting the form
 
-        alert("Formulář byl úspěšně odeslán!");
+        if (validatePassword(passwordInput, confirmPasswordInput) && validateEmail(emailInput)) {
+          // If all validations pass, you can proceed with form submission (e.g., send data to server)
+          resetFormElement(passwordInput);
+          resetFormElement(confirmPasswordInput);
+          resetFormElement(emailInput);
+          form.reset(); // Reset the form after successful submission
+          alert("Formulář byl úspěšně odeslán!");
+        }
       });
     </script>
   </body>
