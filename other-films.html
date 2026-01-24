@@ -1,17 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Filmy</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="fontawesome/css/all.min.css" />
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css" />
+    <script src="js/script.js" defer></script>
   </head>
   <body>
     <header>
       <a href="index.html"
-        ><div class="header-logo"><img src="img/netflix-logo.png" alt="netflix logo" /></div
+        ><div class="header-logo"><img src="assets/img/netflix-logo.png" alt="netflix logo" /></div
       ></a>
       <a href="registration.html" class="button">Registrace</a>
     </header>
@@ -46,21 +46,23 @@
         moviesContainer.innerHTML = "";
 
         if (selectedCategory === "other") {
-          categoryCustom = prompt("Zadejte klíčové slovo pro hledání filmů:").trim();
-          categorySelect.innerHTML += `<option value="other" selected> ${categoryCustom} </option>`;
+          const promptValue = prompt("Zadejte klíčové slovo pro hledání filmů:");
+          if (!promptValue) {
+            alert("Nezadali jste žádné klíčové slovo. Zkuste to prosím znovu.");
+            categorySelect.value = "";
+            return;
+          }
+
+          categoryCustom = promptValue.trim();
+
+          const customOption = document.createElement("option");
+          customOption.value = categoryCustom;
+          customOption.selected = true;
+          customOption.textContent = categoryCustom;
+          categorySelect.appendChild(customOption);
         }
         returnMovies(selectedCategory === "other" ? categoryCustom : selectedCategory); // Fetch and display movies based on the selected category
       });
-
-      function returnMovies(category) {
-        searchMovies(category).then((results) => {
-          // Search for movies based on the selected category - searchMovies() in script.js
-          results.forEach((result) => {
-            // Create and append an image element - createMovieElement() in script.js
-            moviesContainer.appendChild(createMovieElement(result));
-          });
-        });
-      }
     </script>
   </body>
 </html>

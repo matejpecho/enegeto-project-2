@@ -1,17 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Netflix</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="fontawesome/css/all.min.css" />
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css" />
+    <script src="js/script.js" defer></script>
   </head>
   <body>
     <header>
       <a href="index.html"
-        ><div class="header-logo"><img src="img/netflix-logo.png" alt="netflix logo" /></div
+        ><div class="header-logo"><img src="assets/img/netflix-logo.png" alt="netflix logo" /></div
       ></a>
       <a href="registration.html" class="button">Registrace</a>
     </header>
@@ -77,15 +77,18 @@
     <script>
       const moviesContainer = document.querySelector(".movies-container");
       const moviesCategories = ["avengers", "girl", "fantasy", "animal"];
-      document.addEventListener("DOMContentLoaded", () => {
-        let randomNumber = Math.floor(Math.random() * 4) + 1;
 
-        searchMovies(moviesCategories[randomNumber]).then((results) => {
-          // Search for movies based on the selected category - searchMovies() in script.js
-          for (let i = 0; i < 3; i++) {
-            // Create and append an image element - createMovieElement() in script.js
-            moviesContainer.appendChild(createMovieElement(results[i]));
-          }
+      document.addEventListener("DOMContentLoaded", () => {
+        if (!moviesContainer) return; // Ensure container exists
+        let randomNumber = Math.floor(Math.random() * moviesCategories.length); // Get a random number between 0 and length of categories
+        const category = moviesCategories[randomNumber];
+
+        // Fetch and display movies based on the selected category - searchMovies() in script.js
+        searchMovies(category).then((results) => {
+          // Display only first 3 results
+          results.slice(0, 3).forEach((result) => {
+            moviesContainer.appendChild(createMovieElement(result));
+          });
         });
       });
     </script>

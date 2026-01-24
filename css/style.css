@@ -20,6 +20,10 @@ p {
   color: white;
 }
 
+.block {
+  display: block !important;
+}
+
 .hidden {
   display: none;
 }
@@ -84,7 +88,7 @@ header {
   font-family: "Arial", sans-serif;
   color: #ffffff;
   overflow-x: hidden;
-  background: url("img/background.jpg") no-repeat center/cover fixed;
+  background: url("../assets/img/background.jpg") no-repeat center/cover fixed;
   height: 100vh;
 }
 
@@ -144,7 +148,9 @@ header {
   border-radius: 6px;
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  transition: transform 0.3s, box-shadow 0.3s;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
 }
 
 .rotate img {
@@ -228,6 +234,13 @@ header {
 
 .footer-container a:hover {
   text-decoration: underline;
+}
+
+.match-error {
+  border-color: red !important;
+}
+.match {
+  border-color: green !important;
 }
 
 @media (max-width: 900px) {

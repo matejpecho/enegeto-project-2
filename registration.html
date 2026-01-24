@@ -1,17 +1,18 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Registrace</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="fontawesome/css/all.min.css" />
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css" />
+    <script src="js/script.js" defer></script>
+    <script src="js/registration.js" defer></script>
   </head>
   <body>
     <header>
       <a href="index.html"
-        ><div class="header-logo"><img src="img/netflix-logo.png" alt="netflix logo" /></div
+        ><div class="header-logo"><img src="assets/img/netflix-logo.png" alt="netflix logo" /></div
       ></a>
       <a href="registration.html" class="button">Registrace</a>
     </header>
@@ -31,38 +32,13 @@
       </form>
     </section>
     <script>
-      document.getElementById("password").oninput = validatePassword;
-      document.getElementById("confirm_password").oninput = validatePassword;
-      document.getElementById("email").oninput = validateEmail;
+      const passwordInput = document.getElementById("password");
+      const confirmPasswordInput = document.getElementById("confirm_password");
+      const emailInput = document.getElementById("email");
 
-      function validatePassword() {
-        // Function to validate if passwords match
-        var pass2 = document.getElementById("confirm_password").value;
-        var pass1 = document.getElementById("password").value;
-        var passwordInput = document.getElementById("password");
-        var confirmInput = document.getElementById("confirm_password");
-
-        if (pass1 != pass2) {
-          passwordInput.style.borderColor = "red";
-          confirmInput.style.borderColor = "red";
-        } else if (pass1 != "" && pass2 != "") {
-          passwordInput.style.borderColor = "green";
-          confirmInput.style.borderColor = "green";
-        }
-      }
-
-      function validateEmail() {
-        // Function to validate email format
-        var email = document.getElementById("email").value;
-        var emailInput = document.getElementById("email");
-        var regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if (!regex.test(email)) {
-          emailInput.style.borderColor = "red";
-        } else {
-          emailInput.style.borderColor = "green";
-        }
-      }
+      passwordInput.oninput = () => validatePassword(passwordInput, confirmPasswordInput);
+      confirmPasswordInput.oninput = () => validatePassword(passwordInput, confirmPasswordInput);
+      emailInput.oninput = () => validateEmail(emailInput);
 
       const form = document.getElementById("registrationForm");
 
