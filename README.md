@@ -46,8 +46,4 @@ Projekt simuluje základní funkcionality streamovací platformy – vyhledává
 - **HTML5**
 - **CSS3**
 - **JavaScript (ES6+)**
-  - async / await
-  - DOM manipulation
-  - event listeners
-  - optional chaining
 - **TVmaze API** – veřejné API pro data o filmech a seriálech
